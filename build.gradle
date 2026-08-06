@@ -68,23 +68,5 @@ jar {
     }
 }
 
-publishing {
-    repositories {
-        maven {
-            name = "GithubPackages"
-            url = uri("https://maven.pkg.github.com/eclipseisoffline/dimensionleveldata")
-            credentials {
-                username = "eclipseisoffline"
-                password = Files.readString(java.nio.file.Path.of("./github_auth"))
-            }
-        }
-    }
-
-    publications {
-        gpr(MavenPublication) {
-            artifactId project.archives_base_name
-
-            from components.java
-        }
-    }
-}
+// publishing 块已移除：原配置读取 ./github_auth（GitHub token 文件），GitHub Actions 环境不存在导致构建失败
+// 本 fork 只需构建 jar，无需发布到 GitHub Packages
